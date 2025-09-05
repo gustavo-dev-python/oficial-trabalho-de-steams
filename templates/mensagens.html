@@ -1,0 +1,14 @@
+{%extends 'template.html'%}
+{%block conteudo%}
+
+<form action="{{url_for('mensagens')}}" method="post">
+    <label for="idmensagen"><input type="text" name="mensagem" placeholder="digite aqui"><button type="submit">enviar</button></label>
+    <br>
+    
+    {%for l in read_mensagens%}
+        <label for="{{l[0]}}"><p name="destinatario" id="{{l[0]}}" style="color: black;">{{l[0]}}</p><p id="{{l[0]}}" style="background-color: aqua;"> {{l[1]}}</p></label>
+        <br>
+        <br>
+    {%endfor%}
+</form>
+{%endblock%}
